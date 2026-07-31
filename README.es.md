@@ -29,7 +29,8 @@ Reproductor de música minimalista con Qt5, 82 themes XML, loop/shuffle y carát
 
 ## Capturas de pantalla
 
-<img width="1920" height="1080" alt="captura" src="https://github.com/user-attachments/assets/4b13daac-fbf8-413d-9cd8-704ccdc43f4f" />
+![Uploading image.png…]()
+
 
 ## Instalar (desde Releases)
 
