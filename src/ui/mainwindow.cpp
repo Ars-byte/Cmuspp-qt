@@ -38,7 +38,7 @@ static bool isAudio(const QString &name) {
 // ── Directorios donde buscar themes XML ────────────────────────────────────
 static QStringList themeSearchPaths() {
     QStringList paths;
-    // 1) themes/ relativo al binario (carpeta local del proyecto)
+    // 1) themes/ relativo al binario (carpeta local del proyecto / AppImage)
     QString localThemes = QApplication::applicationDirPath() + "/themes";
     if (QDir(localThemes).exists())
         paths << localThemes;
@@ -46,7 +46,13 @@ static QStringList themeSearchPaths() {
     QString upThemes = QApplication::applicationDirPath() + "/../themes";
     if (QDir(upThemes).exists())
         paths << upThemes;
-    // 3) Config del usuario
+    // 3) Instalación del sistema (xbps / deb / paquetes)
+    for (const QString &sys : {QStringLiteral("/usr/share/cmuspp-qt/themes"),
+                               QStringLiteral("/usr/local/share/cmuspp-qt/themes")}) {
+        if (QDir(sys).exists())
+            paths << sys;
+    }
+    // 4) Config del usuario
     QString cfgThemes = QDir::homePath() + "/.config/cmuspp/themes";
     if (QDir(cfgThemes).exists())
         paths << cfgThemes;

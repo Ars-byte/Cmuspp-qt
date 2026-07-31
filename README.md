@@ -29,10 +29,57 @@ Minimal Qt5 music player with 82 XML themes, loop/shuffle, and cover art.
 
 ### Dependencies
 
-- Qt 5.15 (Widgets, Multimedia)
-- qmake (part of Qt5)
-- C++17 compiler (gcc / clang)
-- make
+- **Qt 5.15** — Core, Gui, Widgets, Multimedia (+ Wayland plugin recommended)
+- **qmake** (included in Qt5 dev packages)
+- **C++17** compiler (gcc ≥ 9 / clang ≥ 10)
+- **make**
+- **GStreamer** runtime plugins (for Qt Multimedia audio decoding — mp3/flac/ogg)
+
+### Install build dependencies per distro
+
+**Void Linux** (xbps):
+```bash
+sudo xbps-install -Sy base-devel qt5-devel qt5-multimedia-devel qt5-wayland-devel pkg-config
+```
+Reproductor en runtime:
+```bash
+sudo xbps-install -Sy qt5 qt5-multimedia qt5-wayland gst-plugins-good gst-plugins-ugly gst-libav
+```
+
+**Debian / Ubuntu / Mint** (apt):
+```bash
+sudo apt-get update
+sudo apt-get install -y build-essential \
+    qt5-qmake qtbase5-dev qtmultimedia5-dev \
+    libqt5multimedia5-plugins qt5-wayland pkg-config
+```
+Reproductor en runtime:
+```bash
+sudo apt-get install -y libqt5core5a libqt5gui5 libqt5widgets5 libqt5multimedia5 \
+    qt5-wayland gstreamer1.0-plugins-good gstreamer1.0-plugins-bad \
+    gstreamer1.0-plugins-ugly gstreamer1.0-libav
+```
+
+**Fedora** (dnf):
+```bash
+sudo dnf install --refresh gcc-c++ make qt5-qtbase-devel qt5-qtmultimedia-devel \
+    qt5-qtwayland-devel pkgconf-pkg-config
+```
+Reproductor en runtime:
+```bash
+sudo dnf install qt5-qtbase qt5-qtmultimedia qt5-qtwayland \
+    gstreamer1-plugins-good gstreamer1-plugins-bad-free gstreamer1-plugins-ugly-free \
+    gstreamer1-libav
+```
+
+**NixOS** (nix):
+```bash
+# Modo shell (sin tocar tu sistema):
+nix-shell shell.nix --run 'qmake cmuspp-qt.pro && make'
+
+# O declarativo en configuration.nix:
+# environment.systemPackages = with pkgs; [ qt5.qmake qt5.qtbase qt5.qtmultimedia ];
+```
 
 ### Build from source
 
@@ -40,7 +87,15 @@ Minimal Qt5 music player with 82 XML themes, loop/shuffle, and cover art.
 git clone https://github.com/Ars-byte/Cmuspp-qt.git
 cd Cmuspp-qt
 qmake cmuspp-qt.pro
-make
+make -j"$(nproc)"
+```
+
+### Install to the system
+
+```bash
+sudo make install PREFIX=/usr     # /usr/bin/cmuspp-qt + themes + .desktop + icono
+# o a un staging:
+make install INSTALL_ROOT="$PWD/pkg" PREFIX=/usr
 ```
 
 ### Run
@@ -50,6 +105,28 @@ make
 ```
 
 On Wayland, the player automatically detects the platform. If `qt5-wayland` is not installed, it falls back to xcb.
+
+## Packages
+
+Prebuilt Linux packages are produced by CI on every `v*` tag and attached to the
+[GitHub Releases](https://github.com/Ars-byte/Cmuspp-qt/releases) page.
+
+| Paquete | Distribución            | Instalación |
+|---------|-------------------------|-------------|
+| `.xbps` | Void Linux               | `sudo xbps-install ./cmuspp-qt-*.x86_64.xbps` |
+| `.deb`  | Debian / Ubuntu / Mint   | `sudo apt install ./cmuspp-qt_*_amd64.deb` *(o `sudo dpkg -i ... && sudo apt -f install`)* |
+| `.AppImage` | Cualquier distro     | `chmod +x cmuspp-qt-x86_64.AppImage && ./cmuspp-qt-x86_64.AppImage` |
+
+**AppImage runtime deps**: necesita GStreamer plugins del sistema (no se bundleanean):
+```bash
+# Debian/Ubuntu
+sudo apt install gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly gstreamer1.0-libav
+# Void
+sudo xbps-install gst-plugins-good gst-plugins-ugly gst-libav
+# Fedora
+sudo dnf install gstreamer1-plugins-good gstreamer1-plugins-ugly-free gstreamer1-libav
+```
+
 
 ## Usage
 

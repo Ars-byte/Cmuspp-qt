@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=CMUS++ Qt
+GenericName=Music Player
+Comment=Minimal Qt5 music player with 82 XML themes
+Exec=cmuspp-qt %U
+Icon=cmuspp-qt
+Categories=Audio;AudioVideo;Player;Qt;
+Keywords=music;player;audio;cmus;qt;
+Terminal=false
+StartupNotify=true
+MimeType=audio/ogg;audio/mpeg;audio/flac;audio/wav;audio/x-wav;audio/x-flac;audio/mp4;audio/aac;

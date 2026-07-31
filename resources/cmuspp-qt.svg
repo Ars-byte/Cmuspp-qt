@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" rx="48" fill="#1e1e2e"/>
+  <!-- note stem -->
+  <rect x="150" y="56" width="14" height="120" rx="6" fill="#cdd6f4"/>
+  <!-- note flags -->
+  <path d="M150 176 q-44 8 -44 44 a40 40 0 0 0 80 0 v-44 z" fill="#cba6f7"/>
+  <!-- second note -->
+  <rect x="92" y="72" width="14" height="104" rx="6" fill="#cdd6f4"/>
+  <path d="M92 176 q-44 8 -44 44 a40 40 0 0 0 80 0 v-44 z" fill="#89b4fa"/>
+  <!-- beam -->
+  <rect x="92" y="56" width="72" height="16" rx="6" fill="#cdd6f4"/>
+</svg>

@@ -33,3 +33,26 @@ HEADERS += \
 
 # Búsqueda de headers en subcarpetas
 INCLUDEPATH += $$PWD/src/ui $$PWD/src/dialogs $$PWD/src/core
+
+# ── Instalación (make install) ───────────────────────────────────────────
+# Soporta DESTDIR y PREFIX para staging en empaquetadores (xbps/deb/AppImage).
+isEmpty(PREFIX): PREFIX = /usr
+
+# Binario
+target.path  = $$PREFIX/bin
+INSTALLS    += target
+
+# Temas XML en share/cmuspp-qt/themes
+themes.files  = $$PWD/themes/*.xml
+themes.path   = $$PREFIX/share/cmuspp-qt/themes
+INSTALLS     += themes
+
+# Archivo .desktop
+desktop.files  = $$PWD/resources/cmuspp-qt.desktop
+desktop.path   = $$PREFIX/share/applications
+INSTALLS      += desktop
+
+# Icono SVG
+icon.files  = $$PWD/resources/cmuspp-qt.svg
+icon.path   = $$PREFIX/share/icons/hicolor/scalable/apps
+INSTALLS   += icon
