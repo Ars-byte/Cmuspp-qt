@@ -59,7 +59,7 @@ sudo xbps-install --repository=~/repo cmuspp-qt
 > # Debian/Ubuntu
 > sudo apt install gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly gstreamer1.0-libav
 > # Void
-> sudo xbps-install gst-plugins-good1 gst-plugins-ugly1 gst-libav1
+> sudo xbps-install gst-plugins-good1 gst-plugins-ugly1 gst-libav
 > # Fedora
 > sudo dnf install gstreamer1-plugins-good gstreamer1-plugins-ugly-free gstreamer1-libav
 > ```
@@ -82,7 +82,7 @@ sudo xbps-install -Sy base-devel qt5-devel qt5-multimedia-devel qt5-wayland-deve
 ```
 Runtime-Abhängigkeiten:
 ```bash
-sudo xbps-install -Sy qt5 qt5-multimedia qt5-wayland gst-plugins-good1 gst-plugins-ugly1 gst-libav1
+sudo xbps-install -Sy qt5 qt5-multimedia qt5-wayland gst-plugins-good1 gst-plugins-ugly1 gst-libav
 ```
 
 **Debian / Ubuntu / Mint** (apt):
@@ -181,7 +181,7 @@ Die Artefakte landen in `dist/`:
 > # Debian/Ubuntu
 > sudo apt install gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly gstreamer1.0-libav
 > # Void
-> sudo xbps-install gst-plugins-good1 gst-plugins-ugly1 gst-libav1
+> sudo xbps-install gst-plugins-good1 gst-plugins-ugly1 gst-libav
 > # Fedora
 > sudo dnf install gstreamer1-plugins-good gstreamer1-plugins-ugly-free gstreamer1-libav
 > ```

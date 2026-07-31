@@ -27,7 +27,7 @@ install_void() {
     fi
     echo ">> Instalando deps de RUNTIME (Void)..."
     sudo xbps-install -y qt5 qt5-multimedia qt5-wayland \
-        gst-plugins-good1 gst-plugins-ugly1 gst-libav1 \
+        gst-plugins-good1 gst-plugins-ugly1 gst-libav \
         gst-plugins-base1 gst-plugins-bad1 || true
 }
 

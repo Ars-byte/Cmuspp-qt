@@ -54,7 +54,7 @@ build_xbps() {
         --desc "Minimal Qt5 music player with 82 XML themes" \
         --long-desc "CMUS++ Qt is a minimalist music player built with Qt5 Widgets and Qt Multimedia. Ships 82 hand-picked XML themes, manual loop/shuffle control, embedded cover-art display, auto Wayland with xcb fallback." \
         --pkgver "cmuspp-qt-${VERSION}_1" \
-        --dependencies "qt5>=5.15 qt5-multimedia>=5.15 qt5-wayland>=5.15 gst-plugins-base1 gst-plugins-good1 gst-plugins-ugly1 gst-libav1" \
+        --dependencies "qt5>=5.15 qt5-multimedia>=5.15 qt5-wayland>=5.15 gst-plugins-base1>=0 gst-plugins-good1>=0 gst-plugins-ugly1>=0 gst-libav>=0" \
         --tags "audio player multimedia qt" \
         --compression zstd \
         "$STAGE" )
