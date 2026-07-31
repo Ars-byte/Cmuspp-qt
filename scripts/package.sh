@@ -58,6 +58,11 @@ build_xbps() {
         --tags "audio player multimedia qt" \
         --compression zstd \
         "$STAGE" )
+    # Generar/actualizar el índice del repositorio local (xbps-rindex).
+    # Sin el índice, xbps-install no puede resolver dependencias ni firmar el repo.
+    echo ">> Actualizando índice del repositorio (xbps-rindex) ..."
+    xbps-rindex -a "$DIST/cmuspp-qt-${VERSION}_1.${ARCH}.xbps"
+    echo ">> Índice: $DIST/${ARCH}-repodata"
     echo ">> .xbps OK: $(ls -1 "$DIST"/cmuspp-qt-${VERSION}_1.${ARCH}.xbps)"
 }
 
@@ -167,6 +172,6 @@ echo "══════ RESULTADO en dist/ ══════"
 ls -lh "$DIST" | grep -E 'cmuspp-qt.*\.(xbps|deb|AppImage)$' || true
 echo ""
 echo "Instalar:"
-echo "  Void:     sudo xbps-install ./dist/cmuspp-qt-${VERSION}_1.${ARCH}.xbps"
+echo "  Void:     sudo xbps-install --repository=\$PWD/dist cmuspp-qt"
 echo "  Debian:   sudo apt install ./dist/cmuspp-qt_${VERSION}_${DEB_ARCH}.deb"
 echo "  Portable: ./dist/cmuspp-qt-${VERSION}-${ARCH}.AppImage"

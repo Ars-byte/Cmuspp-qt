@@ -4,10 +4,13 @@ Minimal Qt5 music player with 82 XML themes, loop/shuffle, and cover art.
 
 **Founded March 2026 by [Ars-byte](https://github.com/Ars-byte)**
 
+[English](README.md) · [Español](README.es.md) · [Deutsch](README.de.md)
+
 ![Linux](https://img.shields.io/badge/platform-linux-lightgrey)
 ![Qt5](https://img.shields.io/badge/Qt-5.15-green)
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-blue)
 ![License](https://img.shields.io/badge/license-MIT-brightgreen)
+![Release](https://img.shields.io/badge/release-v1.0.4-blue)
 
 ---
 
@@ -17,13 +20,49 @@ Minimal Qt5 music player with 82 XML themes, loop/shuffle, and cover art.
 - **82 XML themes** — Catppuccin, Tokyo Night, Gruvbox, Nord, Rose Pine, Everforest, Kanagawa, Solarized, and many more. Live switching without restart.
 - **Manual loop/shuffle** — Off / List / Track loop modes, toggle shuffle. No reliance on buggy QMediaPlaylist.
 - **Cover art** — embedded album art display, no white borders, no shadow cards
-- **Lightweight** — ~38 MB private memory, 164 KB stripped binary
-- **Native Wayland** — auto-detects Wayland, falls back to xcb if Qt5 Wayland not available
+- **Lightweight** — ~38 MB private memory, 161 KB stripped binary
+- **Native Wayland** — auto-detects Wayland, falls back to xcb if Qt5 Wayland is not available
 
 ## Screenshots
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/4b13daac-fbf8-413d-9cd8-704ccdc43f4f" />
+<img width="1920" height="1080" alt="screenshot" src="https://github.com/user-attachments/assets/4b13daac-fbf8-413d-9cd8-704ccdc43f4f" />
 
+## Install (from Releases)
+
+Download the package for your distribution from the
+[**v1.0.4 release**](https://github.com/Ars-byte/Cmuspp-qt/releases/tag/v1.0.4):
+
+| Package | Distribution | Install |
+|---------|--------------|---------|
+| `cmuspp-qt-1.0.4_1.x86_64.xbps` | Void Linux | see commands below |
+| `cmuspp-qt_1.0.4_amd64.deb` | Debian / Ubuntu / Mint | `sudo apt install ./cmuspp-qt_1.0.4_amd64.deb` |
+| `cmuspp-qt-1.0.4-x86_64.AppImage` | Any (portable) | `chmod +x cmuspp-qt-1.0.4-x86_64.AppImage && ./cmuspp-qt-1.0.4-x86_64.AppImage` |
+
+Direct download links:
+```
+https://github.com/Ars-byte/Cmuspp-qt/releases/download/v1.0.4/cmuspp-qt-1.0.4_1.x86_64.xbps
+https://github.com/Ars-byte/Cmuspp-qt/releases/download/v1.0.4/cmuspp-qt_1.0.4_amd64.deb
+https://github.com/Ars-byte/Cmuspp-qt/releases/download/v1.0.4/cmuspp-qt-1.0.4-x86_64.AppImage
+```
+
+**Void Linux** (requires indexing the local repository with `xbps-rindex`):
+```bash
+# create a local repo dir and add the package + its index
+mkdir -p ~/repo && cp cmuspp-qt-1.0.4_1.x86_64.xbps ~/repo/
+xbps-rindex -a ~/repo/cmuspp-qt-1.0.4_1.x86_64.xbps
+# install from the local repository (resolves runtime deps from system repos too)
+sudo xbps-install --repository=~/repo cmuspp-qt
+```
+
+> **AppImage runtime deps**: needs the system GStreamer plugins (not bundled):
+> ```bash
+> # Debian/Ubuntu
+> sudo apt install gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly gstreamer1.0-libav
+> # Void
+> sudo xbps-install gst-plugins-good1 gst-plugins-ugly1 gst-libav1
+> # Fedora
+> sudo dnf install gstreamer1-plugins-good gstreamer1-plugins-ugly-free gstreamer1-libav
+> ```
 
 ## Build
 
@@ -41,9 +80,9 @@ Minimal Qt5 music player with 82 XML themes, loop/shuffle, and cover art.
 ```bash
 sudo xbps-install -Sy base-devel qt5-devel qt5-multimedia-devel qt5-wayland-devel pkg-config
 ```
-Reproductor en runtime:
+Runtime deps:
 ```bash
-sudo xbps-install -Sy qt5 qt5-multimedia qt5-wayland gst-plugins-good gst-plugins-ugly gst-libav
+sudo xbps-install -Sy qt5 qt5-multimedia qt5-wayland gst-plugins-good1 gst-plugins-ugly1 gst-libav1
 ```
 
 **Debian / Ubuntu / Mint** (apt):
@@ -53,7 +92,7 @@ sudo apt-get install -y build-essential \
     qt5-qmake qtbase5-dev qtmultimedia5-dev \
     libqt5multimedia5-plugins qt5-wayland pkg-config
 ```
-Reproductor en runtime:
+Runtime deps:
 ```bash
 sudo apt-get install -y libqt5core5a libqt5gui5 libqt5widgets5 libqt5multimedia5 \
     qt5-wayland gstreamer1.0-plugins-good gstreamer1.0-plugins-bad \
@@ -65,7 +104,7 @@ sudo apt-get install -y libqt5core5a libqt5gui5 libqt5widgets5 libqt5multimedia5
 sudo dnf install --refresh gcc-c++ make qt5-qtbase-devel qt5-qtmultimedia-devel \
     qt5-qtwayland-devel pkgconf-pkg-config
 ```
-Reproductor en runtime:
+Runtime deps:
 ```bash
 sudo dnf install qt5-qtbase qt5-qtmultimedia qt5-qtwayland \
     gstreamer1-plugins-good gstreamer1-plugins-bad-free gstreamer1-plugins-ugly-free \
@@ -74,24 +113,24 @@ sudo dnf install qt5-qtbase qt5-qtmultimedia qt5-qtwayland \
 
 **NixOS** (nix):
 ```bash
-# Modo shell (sin tocar tu sistema):
+# Shell mode (without touching your system):
 nix-shell shell.nix --run 'qmake cmuspp-qt.pro && make'
 
-# O declarativo en configuration.nix:
+# Or declarative in configuration.nix:
 # environment.systemPackages = with pkgs; [ qt5.qmake qt5.qtbase qt5.qtmultimedia ];
 ```
 
 ### Quick start (scripts)
 
-El repo incluye tres scripts en `scripts/`:
+The repo ships three scripts in `scripts/`:
 
 ```bash
 git clone https://github.com/Ars-byte/Cmuspp-qt.git
 cd Cmuspp-qt
 
-./scripts/install-deps.sh        # instala deps de build + runtime (Void/Debian/Fedora)
-./scripts/build.sh               # compila build/cmuspp-qt (release, stripped)
-./scripts/package.sh             # genera .xbps + .deb + .AppImage en dist/
+./scripts/install-deps.sh        # install build + runtime deps (Void/Debian/Fedora)
+./scripts/build.sh               # build build/cmuspp-qt (release, stripped)
+./scripts/package.sh             # generate .xbps + .deb + .AppImage in dist/
 ```
 
 ### Build from source (manual)
@@ -105,8 +144,8 @@ make -j"$(nproc)"
 ### Install to the system
 
 ```bash
-sudo make install PREFIX=/usr     # /usr/bin/cmuspp-qt + themes + .desktop + icono
-# o a un staging:
+sudo make install PREFIX=/usr     # /usr/bin/cmuspp-qt + themes + .desktop + icon
+# or to a staging dir:
 make install INSTALL_ROOT="$PWD/pkg" PREFIX=/usr
 ```
 
@@ -120,24 +159,24 @@ On Wayland, the player automatically detects the platform. If `qt5-wayland` is n
 
 ## Packaging
 
-`scripts/package.sh` genera los tres formatos desde tu máquina (después de `build.sh`):
+`scripts/package.sh` generates the three formats from your machine (after `build.sh`):
 
 ```bash
 ./scripts/package.sh              # xbps + deb + appimage
-./scripts/package.sh xbps        # solo .xbps (Void)
-./scripts/package.sh deb         # solo .deb
-./scripts/package.sh appimage    # solo .AppImage
+./scripts/package.sh xbps        # only .xbps (Void)
+./scripts/package.sh deb         # only .deb
+./scripts/package.sh appimage    # only .AppImage
 ```
 
-Los artefactos caen en `dist/`:
+Artifacts are written to `dist/`:
 
-| Archivo | Distribución | Instalación |
-|---------|--------------|-------------|
-| `cmuspp-qt-<ver>_1.x86_64.xbps` | Void Linux | `sudo xbps-install ./dist/cmuspp-qt-*.x86_64.xbps` |
+| File | Distribution | Install |
+|---------|--------------|---------|
+| `cmuspp-qt-<ver>_1.x86_64.xbps` | Void Linux | `xbps-rindex -a ./dist/cmuspp-qt-*.x86_64.xbps && sudo xbps-install --repository=./dist cmuspp-qt` |
 | `cmuspp-qt_<ver>_amd64.deb`     | Debian / Ubuntu / Mint | `sudo apt install ./dist/cmuspp-qt_*_amd64.deb` |
 | `cmuspp-qt-<ver>-x86_64.AppImage` | Portable | `chmod +x ./dist/cmuspp-qt-*.AppImage && ./dist/cmuspp-qt-*.AppImage` |
 
-> **AppImage runtime deps**: GStreamer plugins del sistema (no se bundleean):
+> **AppImage runtime deps**: needs the system GStreamer plugins (not bundled):
 > ```bash
 > # Debian/Ubuntu
 > sudo apt install gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly gstreamer1.0-libav
@@ -147,8 +186,7 @@ Los artefactos caen en `dist/`:
 > sudo dnf install gstreamer1-plugins-good gstreamer1-plugins-ugly-free gstreamer1-libav
 > ```
 
-Para subir a GitHub Releases, adjunta manualmente los archivos de `dist/` (la API de releases acepta `.deb`, `.xbps` y `.AppImage` como assets binarios).
-
+To publish to GitHub Releases, attach the files from `dist/` manually (the `.deb`, `.xbps` and `.AppImage` are accepted as binary assets).
 
 ## Usage
 
