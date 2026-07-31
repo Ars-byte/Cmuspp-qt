@@ -5,7 +5,6 @@ DEFINES  += QT_NO_CAST_FROM_BYTEARRAY QT_NO_DEBUG_OUTPUT
 
 # Embed themes como recurso del binario (acceso en runtime sin dependencias externas).
 QMAKE_EXTRA_TARGETS += themes
-RESOURCES += resources/icons.qrc
 
 # Optimizaciones del compilador para reducir uso de recursos
 QMAKE_CXXFLAGS += -Os -ffunction-sections -fdata-sections

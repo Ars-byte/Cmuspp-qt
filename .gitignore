@@ -28,7 +28,7 @@ cmuspp-qt.exe
 *.orig
 
 # ── Coredumps / depuración ───────────────────────────────────────────────
-core
+/core
 *.core
 *.stackdump
 
