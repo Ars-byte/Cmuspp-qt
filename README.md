@@ -29,7 +29,8 @@ Minimal Qt5 music player with 82 XML themes, loop/shuffle, and cover art.
 
 ## Screenshots
 
-<img width="1920" height="1080" alt="screenshot" src="https://github.com/user-attachments/assets/4b13daac-fbf8-413d-9cd8-704ccdc43f4f" />
+<img width="1248" height="675" alt="image" src="https://github.com/user-attachments/assets/56a6871f-d454-4025-8802-9e0ae63a1e2f" />
+
 
 ## Install (from Releases)
 
