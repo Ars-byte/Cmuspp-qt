@@ -31,6 +31,9 @@ HEADERS += \
     src/dialogs/aboutdialog.h \
     src/core/themeparser.h
 
+# Recurso empaquetado (icon.png) — embebido en el binario para About y window icon
+RESOURCES += resources/resources.qrc
+
 # Búsqueda de headers en subcarpetas
 INCLUDEPATH += $$PWD/src/ui $$PWD/src/dialogs $$PWD/src/core
 
@@ -53,6 +56,11 @@ desktop.path   = $$PREFIX/share/applications
 INSTALLS      += desktop
 
 # Icono SVG
-icon.files  = $$PWD/resources/cmuspp-qt.svg
-icon.path   = $$PREFIX/share/icons/hicolor/scalable/apps
-INSTALLS   += icon
+icon.svg.files  = $$PWD/resources/cmuspp-qt.svg
+icon.svg.path   = $$PREFIX/share/icons/hicolor/scalable/apps
+INSTALLS       += icon.svg
+
+# Icono PNG (256×256) — instalación estándar para menús y escritorio
+icon.png.files  = $$PWD/resources/cmuspp-qt.png
+icon.png.path   = $$PREFIX/share/icons/hicolor/256x256/apps
+INSTALLS       += icon.png

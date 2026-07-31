@@ -46,7 +46,7 @@ int main(int argc, char *argv[]) {
 
     QApplication app(argc, argv);
     app.setApplicationName("CMUS++");
-    app.setApplicationVersion("1.0.3");
+    app.setApplicationVersion("1.0.4");
     app.setOrganizationName("cmuspp");
 
     // ── Línea de comandos ────────────────────────────────────────────────

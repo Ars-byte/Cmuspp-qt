@@ -2,18 +2,25 @@
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QLabel>
+#include <QPixmap>
 #include <QPushButton>
 
 AboutDialog::AboutDialog(QWidget *parent)
     : QDialog(parent)
 {
     setWindowTitle("About CMUS++");
-    setFixedSize(400, 240);
+    setFixedSize(420, 380);
 
     QVBoxLayout *lay = new QVBoxLayout(this);
-    lay->setSpacing(10);
+    lay->setSpacing(8);
     lay->setContentsMargins(20, 20, 20, 16);
     lay->setAlignment(Qt::AlignCenter);
+
+    // Icon
+    QLabel *iconLabel = new QLabel;
+    iconLabel->setPixmap(QPixmap(":/icon.png").scaled(96, 96, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    iconLabel->setAlignment(Qt::AlignCenter);
+    lay->addWidget(iconLabel);
 
     // Title
     QLabel *title = new QLabel("CMUS++");
@@ -22,16 +29,16 @@ AboutDialog::AboutDialog(QWidget *parent)
     lay->addWidget(title);
 
     // Version
-    QLabel *ver = new QLabel("Version 1.0.3");
+    QLabel *ver = new QLabel("Version 1.0.4");
     ver->setAlignment(Qt::AlignCenter);
     ver->setStyleSheet("font-size: 13px; color: gray;");
     lay->addWidget(ver);
 
     // Description
     QLabel *desc = new QLabel(
-        "A minimal music player with a Qt GUI.\n"
-        "Browse your library, view album covers,\n"
-        "and customize the appearance with themes.");
+        "A minimal Qt5 music player with 82 hand-picked themes.\n"
+        "Navigate your library, browse album covers,\n"
+        "customize appearance, and enjoy high-quality playback.");
     desc->setAlignment(Qt::AlignCenter);
     desc->setWordWrap(true);
     lay->addWidget(desc);

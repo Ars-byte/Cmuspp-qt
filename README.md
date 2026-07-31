@@ -1,5 +1,9 @@
 # Cmuspp-qt
 
+<p align="center">
+  <img src="cmuspp-qt.png" alt="CMUS++ Qt logo" width="160" />
+</p>
+
 Minimal Qt5 music player with 82 XML themes, loop/shuffle, and cover art.
 
 **Founded March 2026 by [Ars-byte](https://github.com/Ars-byte)**

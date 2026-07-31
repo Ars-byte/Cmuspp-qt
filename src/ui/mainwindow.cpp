@@ -22,6 +22,7 @@
 #include <QResizeEvent>
 #include <QMediaObject>
 #include <QSettings>
+#include <QIcon>
 
 // ── Extensiones de audio soportadas ──────────────────────────────────────
 static const char *g_audioExts[] = {
@@ -69,6 +70,7 @@ MainWindow::MainWindow(QWidget *parent)
     , m_shuffleMode(false)
 {
     setWindowTitle("CMUS++");
+    setWindowIcon(QIcon(":/icon.png"));
     setMinimumSize(420, 280);
     resize(1100, 680);
     setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);  // sin tope al agrandar
