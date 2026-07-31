@@ -1,0 +1,167 @@
+name: Build & Release
+
+# ── Disparadores ──────────────────────────────────────────────────────────
+# 1) push de un tag `v*` → compila todas las arquitecturas y publica un
+#    Release en GitHub con los binarios adjuntos.
+# 2) manual workflow_dispatch → solo compila, no publica (debug).
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # necesario para crear el release y subir assets
+
+jobs:
+  build:
+    name: Build ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            artifact: cmuspp-qt-linux-x86_64
+            shell: bash
+          - os: windows-2022
+            artifact: cmuspp-qt-windows-x86_64.exe
+            shell: msys2 {0}
+          - os: macos-12
+            artifact: cmuspp-qt-macos-x86_64
+            shell: bash
+
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+
+    steps:
+      # ── 1. Checkout ────────────────────────────────────────────────────
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # ── 2. Configurar entorno (Ubuntu/MSYS2/macOS) ───────────────────────
+      - name: Setup Qt (Ubuntu)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qt5-qmake qtbase5-dev qt5-default || \
+          sudo apt-get install -y qt5-qmake qtbase5-dev
+          sudo apt-get install -y libqt5multimedia5 libqt5multimedia5-plugins \
+                                 qtmultimedia5-dev
+
+      - name: Setup Qt (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          brew install qt@5
+          echo "/opt/homebrew/opt/qt@5/bin" >> $GITHUB_PATH
+          echo "Qt5_DIR=/opt/homebrew/opt/qt@5" >> $GITHUB_ENV
+
+      - name: Setup MSYS2 + Qt (Windows)
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            mingw-w64-x86_64-qt5-base
+            mingw-w64-x86_64-qt5-multimedia
+
+      # ── 3. Compilar ──────────────────────────────────────────────────────
+      - name: Build (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: |
+          mkdir -p build
+          qmake -o build/Makefile CONFIG+=release PREFIX=/usr
+          make -C build -j$(nproc 2>/dev/null || sysctl -n hw.ncpu)
+          # Strip final
+          strip build/cmuspp-qt || true
+          # Empaquetar: binario + themes + .pro para referencia
+          mkdir -p dist/cmuspp-qt/themes
+          cp build/cmuspp-qt dist/cmuspp-qt/
+          cp -r themes/*.xml dist/cmuspp-qt/themes/ 2>/dev/null || true
+          tar -czf ${{ matrix.artifact }}.tar.gz -C dist cmuspp-qt
+
+      - name: Build (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          mkdir -p build
+          qmake -o build/Makefile CONFIG+=release
+          mingw32-make -C build -j$(nproc)
+          strip build/cmuspp-qt.exe || true
+          mkdir -p dist/cmuspp-qt/themes
+          cp build/cmuspp-qt.exe dist/cmuspp-qt/
+          cp -r themes/*.xml dist/cmuspp-qt/themes/ 2>/dev/null || true
+          # Empaquetar con 7z (incluye DLLs Qt vía windeployqt si está)
+          ls build/ # Lista para depuración
+          7z a -tzip ${{ matrix.artifact }}.zip ./dist/cmuspp-qt
+        env:
+          MSYSTEM: MINGW64
+          CHERE_INVOKING: 1
+
+      # ── 4. Subir artefacto (siempre) ──────────────────────────────────────
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            ${{ matrix.artifact }}.tar.gz
+            ${{ matrix.artifact }}.zip
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # ── Publicar release solo en push de tag ────────────────────────────────
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar todos los artefactos
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      - name: Listar artefactos descargados
+        run: find dist -type f | sort
+
+      - name: Crear Release y adjuntar binarios
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          body: |
+            ## CMUS++ ${{ github.ref_name }}
+
+            Reproductor de música minimalista con GUI Qt5.
+
+            ### Descargas
+            - **Linux x86_64** — tarball con binario + 82 themes incluidos
+            - **Windows x86_64** — zip con binario + themes
+            - **macOS x86_64** — tarball con binario + themes
+
+            ### Instalación
+            ```bash
+            # Linux/macOS
+            tar -xzf cmuspp-qt-linux-x86_64.tar.gz
+            cd cmuspp-qt
+            ./cmuspp-qt ~/Music
+            ```
+            ```bash
+            # Windows
+            # Descomprimir el .zip y ejecutar cmuspp-qt.exe
+            ```
+
+            ### Requisitos
+            - Qt 5.15+ runtime (incluido en el binario de Windows)
+            - Linux/macOS: libQt5Core/gui/widgets/multimedia instaladas
+
+            ### Notas
+            - 82 themes incluidos (catppuccin, gruvbox, solarized, tokyo-night, etc.)
+            - Auto-detección de plataforma (xcb fallback si no hay wayland)
+            - Auto-detección de carátulas (cover.jpg/folder.jpg/ID3 APIC)
+          draft: false
+          prerelease: false
+          files: |
+            dist/**/*.tar.gz
+            dist/**/*.zip
