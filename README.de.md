@@ -29,7 +29,8 @@ Minimalistischer Musik-Player mit Qt5, 82 XML-Themes, Loop/Shuffle und Cover-Art
 
 ## Screenshots
 
-<img width="1920" height="1080" alt="Screenshot" src="https://github.com/user-attachments/assets/4b13daac-fbf8-413d-9cd8-704ccdc43f4f" />
+<img width="1248" height="675" alt="image" src="https://github.com/user-attachments/assets/93c73254-0d69-4b62-b845-24df29b27593" />
+
 
 ## Installation (von Releases)
 
