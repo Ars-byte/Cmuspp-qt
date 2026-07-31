@@ -81,13 +81,25 @@ nix-shell shell.nix --run 'qmake cmuspp-qt.pro && make'
 # environment.systemPackages = with pkgs; [ qt5.qmake qt5.qtbase qt5.qtmultimedia ];
 ```
 
-### Build from source
+### Quick start (scripts)
+
+El repo incluye tres scripts en `scripts/`:
 
 ```bash
 git clone https://github.com/Ars-byte/Cmuspp-qt.git
 cd Cmuspp-qt
+
+./scripts/install-deps.sh        # instala deps de build + runtime (Void/Debian/Fedora)
+./scripts/build.sh               # compila build/cmuspp-qt (release, stripped)
+./scripts/package.sh             # genera .xbps + .deb + .AppImage en dist/
+```
+
+### Build from source (manual)
+
+```bash
 qmake cmuspp-qt.pro
 make -j"$(nproc)"
+./build/cmuspp-qt
 ```
 
 ### Install to the system
@@ -101,31 +113,41 @@ make install INSTALL_ROOT="$PWD/pkg" PREFIX=/usr
 ### Run
 
 ```bash
-./cmuspp-qt
+./build/cmuspp-qt
 ```
 
 On Wayland, the player automatically detects the platform. If `qt5-wayland` is not installed, it falls back to xcb.
 
-## Packages
+## Packaging
 
-Prebuilt Linux packages are produced by CI on every `v*` tag and attached to the
-[GitHub Releases](https://github.com/Ars-byte/Cmuspp-qt/releases) page.
+`scripts/package.sh` genera los tres formatos desde tu máquina (después de `build.sh`):
 
-| Paquete | Distribución            | Instalación |
-|---------|-------------------------|-------------|
-| `.xbps` | Void Linux               | `sudo xbps-install ./cmuspp-qt-*.x86_64.xbps` |
-| `.deb`  | Debian / Ubuntu / Mint   | `sudo apt install ./cmuspp-qt_*_amd64.deb` *(o `sudo dpkg -i ... && sudo apt -f install`)* |
-| `.AppImage` | Cualquier distro     | `chmod +x cmuspp-qt-x86_64.AppImage && ./cmuspp-qt-x86_64.AppImage` |
-
-**AppImage runtime deps**: necesita GStreamer plugins del sistema (no se bundleanean):
 ```bash
-# Debian/Ubuntu
-sudo apt install gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly gstreamer1.0-libav
-# Void
-sudo xbps-install gst-plugins-good gst-plugins-ugly gst-libav
-# Fedora
-sudo dnf install gstreamer1-plugins-good gstreamer1-plugins-ugly-free gstreamer1-libav
+./scripts/package.sh              # xbps + deb + appimage
+./scripts/package.sh xbps        # solo .xbps (Void)
+./scripts/package.sh deb         # solo .deb
+./scripts/package.sh appimage    # solo .AppImage
 ```
+
+Los artefactos caen en `dist/`:
+
+| Archivo | Distribución | Instalación |
+|---------|--------------|-------------|
+| `cmuspp-qt-<ver>_1.x86_64.xbps` | Void Linux | `sudo xbps-install ./dist/cmuspp-qt-*.x86_64.xbps` |
+| `cmuspp-qt_<ver>_amd64.deb`     | Debian / Ubuntu / Mint | `sudo apt install ./dist/cmuspp-qt_*_amd64.deb` |
+| `cmuspp-qt-<ver>-x86_64.AppImage` | Portable | `chmod +x ./dist/cmuspp-qt-*.AppImage && ./dist/cmuspp-qt-*.AppImage` |
+
+> **AppImage runtime deps**: GStreamer plugins del sistema (no se bundleean):
+> ```bash
+> # Debian/Ubuntu
+> sudo apt install gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly gstreamer1.0-libav
+> # Void
+> sudo xbps-install gst-plugins-good1 gst-plugins-ugly1 gst-libav1
+> # Fedora
+> sudo dnf install gstreamer1-plugins-good gstreamer1-plugins-ugly-free gstreamer1-libav
+> ```
+
+Para subir a GitHub Releases, adjunta manualmente los archivos de `dist/` (la API de releases acepta `.deb`, `.xbps` y `.AppImage` como assets binarios).
 
 
 ## Usage

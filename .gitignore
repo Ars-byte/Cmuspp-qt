@@ -17,6 +17,10 @@ cmuspp-qt.exe
 *.app/
 *.exe
 
+# ── Salida de empaquetado / build dir ───────────────────────────────────────
+dist/
+build/
+
 # ── IDEs / editores ───────────────────────────────────────────────────────
 .vscode/
 .idea/
